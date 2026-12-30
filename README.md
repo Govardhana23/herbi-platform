@@ -48,6 +48,8 @@ Optional runtime variables: `PORT` (default `8000`), `FRONTEND_DIST` (path to th
 ```powershell
 # Backend (http://localhost:8000)
 cd backend
+pip install -r requirements.txt
+pip install --no-deps ultralytics==8.4.266
 .\venv\Scripts\python.exe main.py
 
 # Frontend dev server (http://localhost:5173, proxies API calls to :8000 via src/utils/api.js)

@@ -34,7 +34,11 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 
 COPY backend/requirements.txt ./requirements.txt
-RUN pip install --no-cache-dir -r requirements.txt
+# Install ultralytics with --no-deps so its `opencv-python` requirement cannot
+# overwrite opencv-python-headless (GUI OpenCV needs X11/XCB libraries that a
+# headless server image does not ship). Its runtime deps are pinned above.
+RUN pip install --no-cache-dir -r requirements.txt \
+    && pip install --no-cache-dir --no-deps ultralytics==8.4.266
 
 # Runtime backend (seeded state and code; secrets are injected via env vars)
 COPY backend/ ./
