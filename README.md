@@ -13,6 +13,9 @@ growth simulation, timeline, reports and an AI plant assistant grounded in live 
   <img alt="License" src="https://img.shields.io/badge/deploy-Render%20Docker-46e3b7" />
 </p>
 
+**Live app:** <https://herbi-platform.onrender.com> — UI + API on one URL (Render free plan; the first
+request after a period of inactivity can take 30–90 s while the instance wakes and loads PyTorch/YOLO).
+
 ## What is inside
 
 | Area | Details |
@@ -78,10 +81,13 @@ The repository ships a `Dockerfile` and a `render.yaml` blueprint:
 1. Open <https://render.com/deploy?repo=https://github.com/Govardhana23/herbi-platform> (or Render Dashboard → **New → Blueprint** → pick this repo).
 2. Sign in with GitHub, keep the free plan, and paste values for `GROQ_API_KEY`, `GEMINI_API_KEY`, `PLANTNET_API_KEY` when prompted.
 3. Apply — Render builds the Docker image and health-checks `GET /api/health`.
-4. The service serves both the UI and API at `https://<service-name>.onrender.com`.
+4. The service serves both the UI and API at `https://<service-name>.onrender.com`. The current live
+   instance is deployed at <https://herbi-platform.onrender.com>.
 
 **Free-plan caveats:** 512 MB RAM and 0.1 CPU, and the service sleeps after 15 minutes without
 traffic (the first request afterwards takes roughly 30–90 s to wake up while PyTorch/YOLO load).
+The free plan also uses an ephemeral filesystem, so uploads made while the instance is running are
+replaced by the bundled `backend/data/state.json` seed on the next restart or sleep.
 For a fast, always-on instance, upgrade the Render instance type or deploy the same Dockerfile
 to a host with more memory (for example a Hugging Face Docker Space).
 
