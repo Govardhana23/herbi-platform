@@ -1,0 +1,28 @@
+# Render Blueprint for Herbi — Plant Structural Intelligence Platform.
+#
+# Deploy: https://render.com/deploy?repo=https://github.com/Govardhana23/herbi-platform
+# or Render Dashboard -> New -> Blueprint -> pick the repository.
+#
+# A single Docker web service serves the API and the built React UI on one URL.
+# Free plan notes: 512 MB RAM, spins down after 15 minutes without traffic and
+# cold-starts on the next request. API keys are never committed; Render prompts
+# for them during Blueprint creation (sync: false).
+services:
+  - type: web
+    name: herbi-platform
+    runtime: docker
+    plan: free
+    region: singapore
+    repo: https://github.com/Govardhana23/herbi-platform
+    branch: main
+    autoDeployTrigger: commit
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: PLANTNET_API_KEY
+        sync: false

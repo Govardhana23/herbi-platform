@@ -1,0 +1,43 @@
+# Version control / local tooling
+.git
+.gitignore
+.vscode
+.idea
+
+# Secrets (injected as environment variables on the host)
+backend/.env
+.env
+*.env
+
+# Local virtualenvs and caches
+backend/venv
+.venv
+.uv_cache
+**/__pycache__
+*.pyc
+
+# Frontend deps / local build output (rebuilt inside the image)
+herbi-platform/node_modules
+herbi-platform/dist
+herbi-platform/*.log
+herbi-platform/browser_logs*.txt
+herbi-platform/error.log
+herbi-platform/check_errors.cjs
+
+# Heavy / unused artifacts kept out of the image build context
+# (best.pt is downloaded from the official Ultralytics release in the Dockerfile)
+backend/best.pt
+backend/best.pt.bak
+backend/yolov8m (1).pt
+backend/ml/MultimodalPlantClassifier
+backend/model_inspection*.log
+backend/server.*.log
+backend/inspect_model.py
+backend/fix_encoding.py
+
+# Unrelated workspace folders
+meeting-mind
+portfolio
+chargeback-defense-agent
+open-antigravity
+tools

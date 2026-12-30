@@ -1,0 +1,43 @@
+# ── Secrets & local env ────────────────────────────────────────────────
+.env
+*.env
+backend/.env
+!backend/.env.example
+
+# ── Python ─────────────────────────────────────────────────────────────
+backend/venv/
+.venv/
+.uv_cache/
+**/__pycache__/
+*.pyc
+*.pyo
+
+# ── Frontend ───────────────────────────────────────────────────────────
+herbi-platform/node_modules/
+herbi-platform/dist/
+herbi-platform/dist-ssr/
+herbi-platform/*.log
+herbi-platform/browser_logs*.txt
+herbi-platform/error.log
+herbi-platform/check_errors.cjs
+herbi-platform/*.local
+
+# ── Backend artifacts kept out of the public repo ─────────────────────
+# YOLOv8 weights are fetched at build/startup from the official release.
+backend/best.pt
+backend/best.pt.bak
+backend/yolov8m (1).pt
+backend/ml/MultimodalPlantClassifier/
+backend/model_inspection*.log
+backend/server.out.log
+backend/server.err.log
+backend/inspect_model.py
+backend/fix_encoding.py
+
+# ── Other projects in this workspace ──────────────────────────────────
+meeting-mind/
+portfolio/
+chargeback-defense-agent/
+open-antigravity/
+tools/
+.vscode/
